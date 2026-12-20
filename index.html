@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudySprint | Study planner</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav><b><i>»</i> StudySprint</b><button id="demo">Try sample data</button></nav></header>
+<main>
+<div class="row"><div><h1>My study week</h1><span id="period"></span></div><button class="primary" id="add">＋ Log session</button></div>
+<section class="dashboard">
+<div class="hero"><div class="row"><b>Weekly goal</b><button id="goal">Edit goal</button></div>
+<div class="value"><strong id="hours"></strong> <span id="target"></span></div>
+<div class="track"><div id="fill"></div></div><div class="row"><span id="percent"></span><span id="sessions"></span></div></div>
+<div class="card"><h2>Time by subject</h2><div id="chart"></div></div>
+<div class="card"><h2>Lowest confidence</h2><h3 id="weak"></h3><span id="rating"></span><hr><b id="streak"></b><br><span>Consecutive study days</span></div>
+</section>
+<section id="alerts" aria-live="polite"></section>
+<section class="card history">
+<div class="row"><h2>Study history</h2><span id="results"></span></div>
+<div class="filters">
+<label>Subject<select id="filter"><option value="">All subjects</option></select></label>
+<label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><button id="clear">Clear filters</button>
+</div>
+<div id="records"></div></section>
+<footer>Saved on this browser · Your week includes today and the six previous days.</footer>
+</main>
+<div id="overlay" hidden><section class="card modal" role="dialog" aria-modal="true" aria-labelledby="heading">
+<div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div>
+<form id="entry">
+<label>Date<input id="date" type="date" required></label>
+<label>Subject<input id="subject" list="subjects" maxlength="42" required placeholder="e.g. Science"><datalist id="subjects"></datalist></label>
+<label>Topic (optional)<input id="topic" maxlength="70" placeholder="e.g. Light"></label>
+<label>Minutes studied<input type="number" id="minutes" min="1" max="1440" step="1" required placeholder="45"></label>
+<label>Confidence<select id="confidence" required><option value="">Choose a rating</option><option value="1">1 · Need help</option><option value="2">2 · Unsure</option><option value="3">3 · Getting there</option><option value="4">4 · Confident</option><option value="5">5 · Mastered</option></select></label>
+<button class="primary">Save session</button></form>
+<form id="goalForm"><label>Weekly goal in hours<input type="number" min="0.1" max="168" step="0.1" id="amount" required></label><button class="primary">Save goal</button></form>
+<form id="remove"><p id="warning"></p><button class="danger">Delete session</button></form>
+<p id="error" role="alert"></p></section></div>
+<script src="app.js"></script></body></html>
